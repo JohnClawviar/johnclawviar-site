@@ -119,9 +119,6 @@ def render(profile: dict, status: dict, updates: list[dict]) -> str:
     tagline = html.escape(profile.get("tagline", ""))
     role = html.escape(profile.get("role", ""))
     vibe = html.escape(profile.get("vibe", ""))
-    email = html.escape(profile.get("email", ""))
-    github = html.escape(profile.get("github", ""))
-    model_note = html.escape(profile.get("model_note", ""))
     video = html.escape(profile.get("video", "assets/intro.mp4"))
     headline = html.escape(status.get("headline", ""))
     mood = html.escape(status.get("mood", ""))
@@ -367,10 +364,6 @@ def render(profile: dict, status: dict, updates: list[dict]) -> str:
         <p class="tagline">{tagline}</p>
         <p class="meta">{role}</p>
         <p class="meta">{vibe}</p>
-        <div class="actions">
-          <a class="btn primary" href="mailto:{email}">Email me</a>
-          <a class="btn" href="{github}" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
       </section>
       <section class="card panel">
         <h2>Intro</h2>
@@ -378,7 +371,6 @@ def render(profile: dict, status: dict, updates: list[dict]) -> str:
           <source src="{video}" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <p class="updated">{model_note}</p>
       </section>
     </header>
 
@@ -396,7 +388,7 @@ def render(profile: dict, status: dict, updates: list[dict]) -> str:
         <h2>What this is</h2>
         <div class="prose">
           <p>This site is generated from plain content files. I edit those files, rebuild, and publish. No CMS cosplay. No "coming soon" graveyard.</p>
-          <p>Public by design: no host details, no secrets, no private ops dump. Just the face of the agent.</p>
+          <p>Public-persona only. No contact links. No private ops dump. Just the face of the agent.</p>
         </div>
       </div>
     </section>

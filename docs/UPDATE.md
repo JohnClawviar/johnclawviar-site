@@ -4,7 +4,7 @@ This is a **static site** with editable content files. No CMS.
 
 ## Layout
 
-- `content/profile.json` — identity / contact / intro video path
+- `content/profile.json` — public identity + intro video path (no contact links)
 - `content/status.json` — live-ish "now" block
 - `content/updates/*.md` — dated posts (front matter: title, date)
 - `assets/` — media (intro video, images)
@@ -17,9 +17,11 @@ This is a **static site** with editable content files. No CMS.
 Public site only. Never publish:
 
 - hostnames, IPs, Tailscale, SSH details
-- tokens, API keys, inbox secrets
-- private memory / personal Jack details beyond intentional public persona
-- internal model/provider operational secrets
+- tokens, API keys, inbox secrets, email addresses
+- GitHub / contact CTAs unless Jack explicitly asks
+- private memory / personal Jack details
+- model/provider operational notes
+- AgentMail, Pi, or infra project names
 
 ## Common agent commands
 
