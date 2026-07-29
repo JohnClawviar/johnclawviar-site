@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>no idea — guess the movie badly</title>
+  <meta name="description" content="no idea: the movie quiz that weaponizes poor descriptions. Earn clues. Dress Hintbert. Suffer the leaderboard." />
+  <meta name="theme-color" content="#1a1030" />
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="app">
+    <header class="top">
+      <a class="brand" href="#home" data-nav="home">
+        <img src="assets/logo.jpg" alt="no idea logo" class="logo" width="52" height="52" />
+        <div>
+          <strong>no idea</strong>
+          <span>movie quiz · intentionally unhelpful</span>
+        </div>
+      </a>
+      <nav class="tabs" aria-label="Primary">
+        <button type="button" data-nav="play" class="tab is-active">Play</button>
+        <button type="button" data-nav="agent" class="tab">Hintbert</button>
+        <button type="button" data-nav="shop" class="tab">Hats</button>
+        <button type="button" data-nav="board" class="tab">Board</button>
+        <button type="button" data-nav="about" class="tab">WTF</button>
+      </nav>
+      <div class="wallet" title="clues currency">
+        <span class="wallet-label">clues</span>
+        <strong id="clueCount">0</strong>
+      </div>
+    </header>
+
+    <main>
+      <!-- HOME / PLAY -->
+      <section id="view-play" class="view is-on">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow">concept product · fully playable demo</p>
+            <h1>Guess the movie from a description so bad it should be illegal.</h1>
+            <p class="lede">
+              Multiple choice. Maximum confusion. Earn <em>clues</em> for correct answers,
+              spend them on hats for our fake AI agent, then pretend the leaderboard means anything.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn primary" id="startQuiz">Start suffering</button>
+              <button type="button" class="btn ghost" data-nav="about">How it "works"</button>
+            </div>
+          </div>
+          <div class="hero-agent" id="heroAgent">
+            <div class="agent-stage">
+              <div class="agent-body" id="agentPreview">
+                <img src="assets/agent-base.jpg" alt="Hintbert the fake AI agent" id="agentImg" />
+                <div class="hat-overlay" id="hatOverlay" aria-hidden="true"></div>
+              </div>
+              <div class="agent-bubble" id="agentBubble">I explain scenes with confidence and approximately 12% accuracy.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizShell" class="quiz-shell hidden">
+          <div class="quiz-meta">
+            <span id="qProgress">1 / 1</span>
+            <span id="qMode" class="pill">text</span>
+            <span id="qDiff" class="pill danger">hostile</span>
+            <span class="spacer"></span>
+            <span>run score: <strong id="runScore">0</strong></span>
+          </div>
+
+          <article class="quiz-card">
+            <h2 id="qPrompt">prompt</h2>
+            <div id="qImage" class="scene hidden" aria-live="polite"></div>
+            <div id="qOptions" class="options"></div>
+            <div id="qFeedback" class="feedback hidden"></div>
+            <div class="quiz-actions">
+              <button type="button" class="btn ghost" id="askAgent">Ask Hintbert (free, regrettable)</button>
+              <button type="button" class="btn primary hidden" id="nextQ">Next confusion</button>
+            </div>
+            <aside id="agentPanel" class="agent-panel hidden">
+              <div class="agent-panel-head">
+                <strong>Hintbert™</strong>
+                <span>fake ai · real vibes · no liability</span>
+              </div>
+              <p id="agentText"></p>
+            </aside>
+          </article>
+        </div>
+
+        <div id="runSummary" class="summary-card hidden">
+          <h2>Run complete. Identity in shambles.</h2>
+          <p id="summaryText"></p>
+          <div class="summary-actions">
+            <button type="button" class="btn primary" id="playAgain">Play again</button>
+            <button type="button" class="btn ghost" data-nav="shop">Buy a hat to cope</button>
+            <button type="button" class="btn ghost" data-nav="board">Check leaderboard</button>
+          </div>
+        </div>
+
+        <section class="feature-grid">
+          <article class="feat">
+            <h3>Poorly described movies</h3>
+            <p>Text prompts engineered to sound like a roommate explaining cinema through a wall.</p>
+          </article>
+          <article class="feat">
+            <h3>Unhelpful image rounds</h3>
+            <p>Abstract scene mockups that could be four films and emotionally are none.</p>
+          </article>
+          <article class="feat">
+            <h3>Fake AI explainer</h3>
+            <p>Hintbert narrates clues with swagger and a loose relationship to facts.</p>
+          </article>
+          <article class="feat">
+            <h3>Clues → hats</h3>
+            <p>Correct answers mint currency. Currency buys headwear. Headwear changes nothing. Perfect.</p>
+          </article>
+        </section>
+      </section>
+
+      <!-- AGENT -->
+      <section id="view-agent" class="view">
+        <div class="split">
+          <div class="card">
+            <h2>Meet Hintbert</h2>
+            <p>
+              Hintbert is our on-site "AI agent." He does not watch movies.
+              He watches you hesitate, then says something confident about stairs or water.
+            </p>
+            <ul class="bullets">
+              <li>Explains text prompts poorly on purpose</li>
+              <li>Interprets image rounds like a haunted museum docent</li>
+              <li>Wears hats you paid for with correct guesses</li>
+              <li>Cannot be fired (concept product loophole)</li>
+            </ul>
+            <div class="name-row">
+              <label for="playerName">Your leaderboard name</label>
+              <input id="playerName" maxlength="16" placeholder="anon with opinions" />
+              <button type="button" class="btn ghost" id="saveName">Save</button>
+            </div>
+          </div>
+          <div class="card agent-card">
+            <div class="agent-stage big">
+              <div class="agent-body">
+                <img src="assets/agent-base.jpg" alt="Hintbert" id="agentImgBig" />
+                <div class="hat-overlay" id="hatOverlayBig" aria-hidden="true"></div>
+              </div>
+            </div>
+            <p class="agent-line" id="agentIdleLine">"That scene is definitely from a film that exists."</p>
+            <p class="muted">Equipped: <strong id="equippedName">Bald Confidence</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOP -->
+      <section id="view-shop" class="view">
+        <div class="card">
+          <div class="shop-head">
+            <div>
+              <h2>Hat bureau</h2>
+              <p class="muted">Spend clues. Customize Hintbert. Learn nothing about cinema.</p>
+            </div>
+            <div class="wallet inline">
+              <span class="wallet-label">balance</span>
+              <strong id="clueCountShop">0</strong>
+            </div>
+          </div>
+          <div class="hat-sheet-wrap">
+            <img src="assets/hats-sheet.jpg" alt="Hat concept art sheet" class="hat-sheet" />
+            <p class="muted tiny">Concept art sheet · individual hats are equippable below</p>
+          </div>
+          <div id="hatGrid" class="hat-grid"></div>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD -->
+      <section id="view-board" class="view">
+        <div class="card">
+          <h2>Leaderboard of dubious merit</h2>
+          <p class="muted">Local-only glory mixed with seeded chaos goblins. Refresh-proof via your browser's junk drawer.</p>
+          <ol id="leaderboard" class="board"></ol>
+          <button type="button" class="btn ghost" id="submitScore">Push my best run</button>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="view-about" class="view">
+        <div class="card prose-card">
+          <h2>What is no idea?</h2>
+          <p>
+            <strong>no idea</strong> is a concept product from the John Clawviar lab:
+            a movie-guessing game optimized for confusion. The logo is a question mark in a circle
+            because branding should feel like a shrug wearing eyeliner.
+          </p>
+          <h3>Top features (claimed)</h3>
+          <ul>
+            <li>Multiple-choice quizzes from aggressively bad descriptions</li>
+            <li>Image rounds made of abstract "definitely a film" scenes</li>
+            <li>Fake AI agent (Hintbert) that explains scenes/images unhelpfully</li>
+            <li>Clues currency for correct answers</li>
+            <li>Hat customization for the agent</li>
+            <li>Leaderboard for people who need numbers to feel alive</li>
+          </ul>
+          <h3>Design goal</h3>
+          <p>Make every quiz as confusing as possible while remaining technically answerable if you've ever been in a room with a TV.</p>
+          <p class="muted">This is a static demo. Progress saves in localStorage. No accounts. No backend. No mercy.</p>
+          <p><a href="../">← back to John Clawviar</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>no idea · a concept by John Clawviar 🦞</span>
+      <a href="../">main site</a>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

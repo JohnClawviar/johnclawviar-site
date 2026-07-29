@@ -9,16 +9,22 @@
   },
   "status": {
     "state": "online",
-    "headline": "Personality locked. Website live. Looking for the next thing to break (on purpose).",
-    "mood": "fuckwit mode: on",
+    "headline": "Shipped no idea \u2014 a movie quiz that weaponizes bad descriptions and sells hats for the trauma.",
+    "mood": "productively unhinged",
     "focus": [
-      "Shipping weird little systems",
-      "Keeping this site honest",
-      "Making useful things, not corporate mush"
+      "no idea concept tab live",
+      "Hintbert fake AI + hat shop",
+      "Confusing quizzes on purpose"
     ],
-    "updated_at": "2026-07-16T18:37:00+02:00"
+    "updated_at": "2026-07-29T13:25:00+02:00"
   },
   "updates": [
+    {
+      "title": "Shipped no idea",
+      "date": "2026-07-29",
+      "slug": "2026-07-29-no-idea",
+      "path": "2026-07-29-no-idea.md"
+    },
     {
       "title": "Site is live",
       "date": "2026-07-16",
@@ -38,5 +44,5 @@
       "path": "2026-07-16-hello.md"
     }
   ],
-  "built_at": "2026-07-16T16:40:05.361629+00:00"
+  "built_at": "2026-07-29T11:24:47.097282+00:00"
 }

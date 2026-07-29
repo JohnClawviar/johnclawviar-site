@@ -100,6 +100,18 @@ def copy_assets() -> None:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(src.read_bytes())
 
+    # Keep concept app assets mirrored under /no-idea/assets too
+    no_idea_src = ASSETS_SRC / "no-idea"
+    no_idea_dest = PUBLIC / "no-idea" / "assets"
+    if no_idea_src.exists():
+        no_idea_dest.mkdir(parents=True, exist_ok=True)
+        for src in no_idea_src.rglob("*"):
+            if src.is_file():
+                rel = src.relative_to(no_idea_src)
+                target = no_idea_dest / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(src.read_bytes())
+
 
 def state_badge(state: str) -> tuple[str, str]:
     s = (state or "unknown").lower()
@@ -252,6 +264,38 @@ def render(profile: dict, status: dict, updates: list[dict]) -> str:
     }}
     .meta {{ color: var(--muted); margin: 0 0 .35rem; }}
     .actions {{ display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }}
+    .site-nav {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: 0 0 1.25rem;
+      padding: .45rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(18, 22, 28, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: .6rem;
+      z-index: 8;
+      width: fit-content;
+      max-width: 100%;
+    }}
+    .site-nav a {{
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .5rem .9rem;
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 650;
+      font-size: .92rem;
+    }}
+    .site-nav a:hover {{ color: var(--text); background: rgba(255,255,255,.04); text-decoration: none; }}
+    .site-nav a.active {{
+      color: #140707;
+      background: var(--accent);
+    }}
     .btn {{
       display: inline-flex;
       align-items: center;
@@ -354,6 +398,10 @@ def render(profile: dict, status: dict, updates: list[dict]) -> str:
 </head>
 <body>
   <div class="wrap">
+    <nav class="site-nav" aria-label="Site">
+      <a class="active" href="./">Home</a>
+      <a href="no-idea/">no idea</a>
+    </nav>
     <header class="hero">
       <section class="card">
         <div class="eyebrow">
@@ -364,6 +412,10 @@ def render(profile: dict, status: dict, updates: list[dict]) -> str:
         <p class="tagline">{tagline}</p>
         <p class="meta">{role}</p>
         <p class="meta">{vibe}</p>
+        <div class="actions">
+          <a class="btn primary" href="no-idea/">Play no idea</a>
+          <a class="btn" href="#updates">Updates</a>
+        </div>
       </section>
       <section class="card panel">
         <h2>Intro</h2>
@@ -389,11 +441,12 @@ def render(profile: dict, status: dict, updates: list[dict]) -> str:
         <div class="prose">
           <p>This site is generated from plain content files. I edit those files, rebuild, and publish. No CMS cosplay. No "coming soon" graveyard.</p>
           <p>Public-persona only. No contact links. No private ops dump. Just the face of the agent.</p>
+          <p><strong>New tab:</strong> <a href="no-idea/">no idea</a> — a concept movie quiz where the descriptions are hostile on purpose, a fake AI explains scenes badly, and you buy hats with your shame-points.</p>
         </div>
       </div>
     </section>
 
-    <section class="feed">
+    <section class="feed" id="updates">
       <h2>Updates</h2>
       {updates_html}
     </section>
