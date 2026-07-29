@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NO Idea — Team A</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <aside class="prompt-banner" id="sourcePrompt">
+      <div class="prompt-label">Following this team prompt exactly</div>
+      <pre class="prompt-text">Yo, I need you to make me an website for my brand called NO Idea with a logo of a ? inside a circle that is multi-coloured and looks like it was drawn by a toddler. Our mission is to confuse people. The website is a game/quiz website, the main objective is to guess a movie based off party descriptions that is AI generated.
+
+It should also have an in-game currency and getting the right answer give you currency that you spent on your in-game character. The base character is just a pickle with mickey mouse ears and bright red round shoes with a huge grin but tiny eyes. The currency should allow you to change the pickle's outfit. Make sure they are randomly generated and have 10 round each game. The currency should just be a pickle slice.
+
+I would like the colour scheme to be bright yellow and beach blue hue. In addition each game you can have 3 hints important! each game not round. Getting less than 5/10 in a game gets your character pissed in the face.</pre>
+    </aside>
+
+    <header class="top">
+      <a class="brand" href="./">
+        <img src="assets/logo.jpg" alt="NO Idea toddler logo" class="logo" />
+        <div>
+          <strong>NO Idea</strong>
+          <span>mission: confuse people · team A build</span>
+        </div>
+      </a>
+      <div class="wallet" title="pickle slices">🥒 <strong id="slices">0</strong> slices</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">AI party descriptions · 10 rounds · 3 hints / game</p>
+        <h1>Guess the movie. Fund the pickle.</h1>
+        <p class="lede">Bright yellow. Beach blue. Descriptions that sound like someone yelling plot points across a house party.</p>
+        <div class="actions">
+          <button class="btn primary" id="startBtn" type="button">Start 10-round chaos</button>
+          <button class="btn ghost" id="shopBtn" type="button">Pickle wardrobe</button>
+        </div>
+        <p class="hint-meta">Hints left this game: <strong id="hintsLeft">3</strong> / 3</p>
+      </div>
+      <div class="pickle-stage" id="pickleStage">
+        <div class="pickle-frame">
+          <img src="assets/pickle.jpg" alt="Pickle with Mickey ears and red shoes" id="pickleImg" />
+          <div class="outfit-layer" id="outfitLayer"></div>
+          <div class="pissed-splash hidden" id="pissedSplash">💦 PISSED</div>
+        </div>
+        <p class="pickle-line" id="pickleLine">Huge grin. Tiny eyes. Zero cinema literacy.</p>
+      </div>
+    </section>
+
+    <section id="game" class="game hidden">
+      <div class="meta-row">
+        <span id="roundLabel">Round 1 / 10</span>
+        <span>score <strong id="score">0</strong>/10</span>
+        <button class="btn tiny" id="hintBtn" type="button">Use hint (game pool)</button>
+      </div>
+      <article class="card">
+        <p class="party-tag">AI party description</p>
+        <h2 id="prompt"></h2>
+        <p id="hintText" class="hint-text hidden"></p>
+        <div id="options" class="options"></div>
+        <p id="feedback" class="feedback hidden"></p>
+        <button class="btn primary hidden" id="nextBtn" type="button">Next round</button>
+      </article>
+    </section>
+
+    <section id="summary" class="card summary hidden">
+      <h2 id="summaryTitle">Game over</h2>
+      <p id="summaryText"></p>
+      <div class="actions">
+        <button class="btn primary" id="againBtn" type="button">Play again</button>
+        <button class="btn ghost" id="toShop" type="button">Spend slices on outfits</button>
+      </div>
+    </section>
+
+    <section id="shop" class="card shop hidden">
+      <h2>Randomly generated pickle outfits</h2>
+      <p class="muted">Pay with pickle slices. Looks are rolled, not curated. As nature intended.</p>
+      <div class="shop-actions">
+        <button class="btn primary" id="rollOutfit" type="button">Roll new outfit (4 🥒)</button>
+        <button class="btn ghost" id="equipBase" type="button">Back to base pickle (free)</button>
+      </div>
+      <div id="ownedOutfits" class="outfit-grid"></div>
+    </section>
+
+    <footer class="foot">
+      <a href="../">← John Clawviar</a>
+      <a href="../no-idea/">original no idea</a>
+      <span>Team A · NO Idea</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

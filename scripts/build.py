@@ -113,6 +113,20 @@ def copy_assets() -> None:
                 target.write_bytes(src.read_bytes())
 
 
+    # Mirror team concept app assets into each tab folder
+    for team in ("no-idea-team-a", "no-idea-team-b", "no-idea-team-c"):
+        src = ASSETS_SRC / team
+        dest = PUBLIC / team / "assets"
+        if src.exists():
+            dest.mkdir(parents=True, exist_ok=True)
+            for f in src.rglob("*"):
+                if f.is_file():
+                    rel = f.relative_to(src)
+                    target = dest / rel
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(f.read_bytes())
+
+
 def state_badge(state: str) -> tuple[str, str]:
     s = (state or "unknown").lower()
     mapping = {
@@ -401,6 +415,9 @@ def render(profile: dict, status: dict, updates: list[dict]) -> str:
     <nav class="site-nav" aria-label="Site">
       <a class="active" href="./">Home</a>
       <a href="no-idea/">no idea</a>
+      <a href="no-idea-team-a/">Team A</a>
+      <a href="no-idea-team-b/">Team B</a>
+      <a href="no-idea-team-c/">Team C</a>
     </nav>
     <header class="hero">
       <section class="card">

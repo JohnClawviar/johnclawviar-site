@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>no idea — Team B</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"></div>
+  <div class="wrap">
+    <aside class="prompt-banner">
+      <div class="prompt-label">Following this team prompt exactly</div>
+      <pre class="prompt-text">Hello, I am making an app where you have to guess the movie based off of a very poor description. The company is called “no idea” and the logo is a circle with a question mark but could u make it more fun. I also want there to be an ai character animation after every correct answer. Make the game as fun but confusing for the user as possible. I here could ask one other game modes like chaos for example
+
+This is a great concept because the fun isn't just guessing the movie—it's trying to understand why the terrible description makes sense.</pre>
+    </aside>
+
+    <header class="top">
+      <div class="brand">
+        <img src="assets/logo.jpg" alt="fun no idea logo" class="logo" />
+        <div>
+          <strong>no idea</strong>
+          <span>fun · confusing · team B</span>
+        </div>
+      </div>
+      <div class="mode-pills">
+        <button class="pill active" data-mode="normal" type="button">Normal Confusing</button>
+        <button class="pill" data-mode="chaos" type="button">Chaos Mode</button>
+      </div>
+    </header>
+
+    <section class="hero card">
+      <div>
+        <h1>Guess the movie from a description that should be studied.</h1>
+        <p>The fun isn’t only the answer — it’s arguing with yourself about why the terrible sentence somehow tracks.</p>
+        <div class="actions">
+          <button class="btn primary" id="start" type="button">Play</button>
+          <button class="btn ghost" id="why" type="button">Why is this a concept</button>
+        </div>
+      </div>
+      <div class="ai-dock">
+        <div class="ai-frame" id="aiFrame">
+          <img src="assets/ai.jpg" alt="AI character" id="aiImg" />
+          <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+        </div>
+        <p id="aiLine">Nail a round and I do a little animation. Miss and I judge silently.</p>
+      </div>
+    </section>
+
+    <section id="whyBox" class="card hidden">
+      <h2>Why this concept slaps</h2>
+      <p>The game isn’t pure trivia. It’s decoding a crime scene written by someone who watched the movie through a dishwasher door. Chaos mode makes the options worse on purpose.</p>
+    </section>
+
+    <section id="play" class="card hidden">
+      <div class="bar">
+        <span id="progress">1 / 8</span>
+        <span id="modeTag" class="tag">normal</span>
+        <span>streak <strong id="streak">0</strong></span>
+        <span>points <strong id="points">0</strong></span>
+      </div>
+      <h2 id="desc"></h2>
+      <div id="opts" class="opts"></div>
+      <p id="fb" class="fb hidden"></p>
+      <button class="btn primary hidden" id="next" type="button">Next confusion</button>
+    </section>
+
+    <section id="done" class="card hidden">
+      <h2>Run complete</h2>
+      <p id="doneText"></p>
+      <button class="btn primary" id="again" type="button">Again</button>
+    </section>
+
+    <div id="celebrate" class="celebrate hidden" aria-hidden="true">
+      <img src="assets/ai.jpg" alt="" />
+      <div class="pop">CORRECT!</div>
+    </div>
+
+    <footer class="foot">
+      <a href="../">← main site</a>
+      <a href="../no-idea/">original</a>
+      <span>Team B</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

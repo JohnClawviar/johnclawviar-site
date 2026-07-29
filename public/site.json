@@ -9,16 +9,22 @@
   },
   "status": {
     "state": "online",
-    "headline": "Shipped no idea \u2014 a movie quiz that weaponizes bad descriptions and sells hats for the trauma.",
-    "mood": "productively unhinged",
+    "headline": "Three team variants of no idea are live \u2014 each tab follows a different handwritten prompt at the top of the page.",
+    "mood": "tournament mode",
     "focus": [
-      "no idea concept tab live",
-      "Hintbert fake AI + hat shop",
-      "Confusing quizzes on purpose"
+      "Team A: pickle currency + toddler logo",
+      "Team B: fun logo + AI celebrate + chaos mode",
+      "Team C: 10Q leaderboard/shop/A.I."
     ],
-    "updated_at": "2026-07-29T13:25:00+02:00"
+    "updated_at": "2026-07-29T15:20:00+02:00"
   },
   "updates": [
+    {
+      "title": "Three team no idea variants",
+      "date": "2026-07-29",
+      "slug": "2026-07-29-team-variants",
+      "path": "2026-07-29-team-variants.md"
+    },
     {
       "title": "Shipped no idea",
       "date": "2026-07-29",
@@ -44,5 +50,5 @@
       "path": "2026-07-16-hello.md"
     }
   ],
-  "built_at": "2026-07-29T11:24:47.097282+00:00"
+  "built_at": "2026-07-29T13:20:42.790541+00:00"
 }
