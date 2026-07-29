@@ -3,50 +3,59 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NO Idea — Team A</title>
+  <title>NO IDEA — Team A (enhanced)</title>
   <link rel="icon" href="assets/logo.jpg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="wrap">
-    <aside class="prompt-banner" id="sourcePrompt">
-      <div class="prompt-label">Following this team prompt exactly</div>
-      <pre class="prompt-text">Yo, I need you to make me an website for my brand called NO Idea with a logo of a ? inside a circle that is multi-coloured and looks like it was drawn by a toddler. Our mission is to confuse people. The website is a game/quiz website, the main objective is to guess a movie based off party descriptions that is AI generated.
+    <aside class="prompt-banner">
+      <div class="prompt-label">Following this enhanced team prompt exactly</div>
+      <pre class="prompt-text">Yo, I need you to make me a website for my brand called NO IDEA with a logo of a ? inside a circle that is multi-colored and looks like it was drawn by a toddler. Our mission is to confuse people. The website is a game/quiz website, the main objective is to guess a movie based off party descriptions that is AI generated.
 
-It should also have an in-game currency and getting the right answer give you currency that you spent on your in-game character. The base character is just a pickle with mickey mouse ears and bright red round shoes with a huge grin but tiny eyes. The currency should allow you to change the pickle's outfit. Make sure they are randomly generated and have 10 round each game. The currency should just be a pickle slice.
+It should also have an in-game currency and getting the right answer give you currency that you spent on your in-game character. The main character is just a pickle with mickey mouse inspired shoes and bright red round shoes with a huge grin but tiny eyes. The currency should allow you to change the pickle's outfit. Make sure they are randomly generated and have 10 round each game. The currency should just be a pickle slice.
 
-I would like the colour scheme to be bright yellow and beach blue hue. In addition each game you can have 3 hints important! each game not round. Getting less than 5/10 in a game gets your character pissed in the face.</pre>
+I would like the colour scheme to be bright yellow and beach blue hue. In addition each game you allowed 3 hints important!! each game not round. Getting less than 5/10 in a game gets your character pied in the face with the animation of the pie actually hitting the pickle character.
+
+Also items bought with pickle coins can be worn on the pickle character. If user gets full marks, the pickle character dances the doos the dance tango with a american hat.
+
+Eg. generate the clothing then add the option of putting it on the pickle, such as a T-shirt that the pickle wears.</pre>
     </aside>
 
     <header class="top">
       <a class="brand" href="./">
-        <img src="assets/logo.jpg" alt="NO Idea toddler logo" class="logo" />
+        <img src="assets/logo.jpg" alt="NO IDEA toddler logo" class="logo" />
         <div>
-          <strong>NO Idea</strong>
-          <span>mission: confuse people · team A build</span>
+          <strong>NO IDEA</strong>
+          <span>mission: confuse people · Team A enhanced</span>
         </div>
       </a>
-      <div class="wallet" title="pickle slices">🥒 <strong id="slices">0</strong> slices</div>
+      <div class="wallet">🥒 <strong id="slices">0</strong> pickle slices</div>
     </header>
 
     <section class="hero">
       <div>
         <p class="eyebrow">AI party descriptions · 10 rounds · 3 hints / game</p>
-        <h1>Guess the movie. Fund the pickle.</h1>
-        <p class="lede">Bright yellow. Beach blue. Descriptions that sound like someone yelling plot points across a house party.</p>
+        <h1>Guess the movie. Dress the pickle. Survive the pie.</h1>
+        <p class="lede">Bright yellow + beach blue. Party-level plot summaries. Earn pickle slices, generate clothes, wear them on the pickle.</p>
         <div class="actions">
-          <button class="btn primary" id="startBtn" type="button">Start 10-round chaos</button>
-          <button class="btn ghost" id="shopBtn" type="button">Pickle wardrobe</button>
+          <button class="btn primary" id="startBtn" type="button">Start 10-round game</button>
+          <button class="btn ghost" id="shopBtn" type="button">Wardrobe (buy & wear)</button>
         </div>
         <p class="hint-meta">Hints left this game: <strong id="hintsLeft">3</strong> / 3</p>
       </div>
-      <div class="pickle-stage" id="pickleStage">
-        <div class="pickle-frame">
-          <img src="assets/pickle.jpg" alt="Pickle with Mickey ears and red shoes" id="pickleImg" />
-          <div class="outfit-layer" id="outfitLayer"></div>
-          <div class="pissed-splash hidden" id="pissedSplash">💦 PISSED</div>
+
+      <div class="pickle-stage">
+        <div class="pickle-frame" id="pickleFrame">
+          <img src="assets/pickle.jpg" alt="Pickle character" id="pickleImg" />
+          <div class="wear shirt" id="wearShirt"></div>
+          <div class="wear hat" id="wearHat"></div>
+          <div class="wear shoes-tint" id="wearShoes"></div>
+          <div class="pie hidden" id="pie">🥧</div>
+          <div class="pie-splat hidden" id="pieSplat">SPLAT</div>
+          <div class="tango-hat hidden" id="tangoHat">🇺🇸🤠</div>
         </div>
-        <p class="pickle-line" id="pickleLine">Huge grin. Tiny eyes. Zero cinema literacy.</p>
+        <p class="pickle-line" id="pickleLine">Huge grin. Tiny eyes. Mickey-inspired red round shoes.</p>
       </div>
     </section>
 
@@ -54,7 +63,7 @@ I would like the colour scheme to be bright yellow and beach blue hue. In additi
       <div class="meta-row">
         <span id="roundLabel">Round 1 / 10</span>
         <span>score <strong id="score">0</strong>/10</span>
-        <button class="btn tiny" id="hintBtn" type="button">Use hint (game pool)</button>
+        <button class="btn tiny" id="hintBtn" type="button">Use hint (3 / game)</button>
       </div>
       <article class="card">
         <p class="party-tag">AI party description</p>
@@ -76,19 +85,22 @@ I would like the colour scheme to be bright yellow and beach blue hue. In additi
     </section>
 
     <section id="shop" class="card shop hidden">
-      <h2>Randomly generated pickle outfits</h2>
-      <p class="muted">Pay with pickle slices. Looks are rolled, not curated. As nature intended.</p>
+      <h2>Generate clothing → put it on the pickle</h2>
+      <p class="muted">Pay pickle slices to randomly generate clothes (T-shirts, hats, shoe vibes). Then equip them so the pickle actually wears them.</p>
       <div class="shop-actions">
-        <button class="btn primary" id="rollOutfit" type="button">Roll new outfit (4 🥒)</button>
-        <button class="btn ghost" id="equipBase" type="button">Back to base pickle (free)</button>
+        <button class="btn primary" id="genShirt" type="button">Generate T-shirt (3 🥒)</button>
+        <button class="btn primary" id="genHat" type="button">Generate hat (4 🥒)</button>
+        <button class="btn primary" id="genShoes" type="button">Generate shoe drip (3 🥒)</button>
+        <button class="btn ghost" id="clearWear" type="button">Strip to base pickle</button>
       </div>
-      <div id="ownedOutfits" class="outfit-grid"></div>
+      <div id="owned" class="outfit-grid"></div>
     </section>
 
     <footer class="foot">
-      <a href="../">← John Clawviar</a>
-      <a href="../no-idea/">original no idea</a>
-      <span>Team A · NO Idea</span>
+      <a href="../">← main</a>
+      <a href="../no-idea-team-b/">Team B</a>
+      <a href="../no-idea-team-c/">Team C</a>
+      <span>Team A enhanced</span>
     </footer>
   </div>
   <script src="app.js"></script>

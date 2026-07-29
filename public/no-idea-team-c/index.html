@@ -3,93 +3,131 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>No Idea — Team C</title>
+  <title>No Idea — Team C (enhanced)</title>
   <link rel="icon" href="assets/logo.jpg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="neon-bg"></div>
   <div class="wrap">
     <aside class="prompt-banner">
-      <div class="prompt-label">Following this team prompt exactly</div>
-      <pre class="prompt-text">We are a Company called “No Idea” Our logo is a question mark in a circle. Can you make an interactive website game that is fun. It’s a poorly made described movie game with a.I also with a leaderboard / point system and a purchasable item with the rewards in game currency. Basically the rewards in game currency give a very bad description about fandom movies where the player has to guess the movie from a list of wrong options of movies.
+      <div class="prompt-label">Following this enhanced team prompt exactly</div>
+      <pre class="prompt-text">We are a company called "No Idea" Our logo is a question mark in a circle. Can you make an interactive website game that is fun. It's a poorly drawn logo. Leaderboard point system and a purchasable item with the currency in game currency. Basically the game is a quiz where the player has to guess the movie based off a description. The descriptions are AI generated. Also use 10 questions to 20 random popular movies about random movies. The player has to guess the movie from a list of wrong options or no. The questions should be 10 questions to 20 random popular movies. Also use badly drawn images to describe the movies.
 
-Also use 10 questions so 10 random, popular movies should be from a list of wrong options of movies. The movie should be from a list of wrong options of movies.</pre>
+A1 Character
+[hand-drawn stick figure with uneven eyes and buckled shoe]
+
+Can you add a vibrant neon colour scheme. Also make the A.I into like a character that does an animation based on your response to each question. If you get 2 wrong Can the A.I get slapped. Can you add different titles in the shop that the user can either buy. Daily spin the wheel for free clothing rewards in the shop that it can be ugly clothing or good clothing. If you get slapped you have to do a American stand off with the A.I and if you win the A.I has to stand up with you. Can the movies be different. Can the movies be different Live fast and furious</pre>
     </aside>
 
     <header class="top">
       <div class="brand">
-        <img src="assets/logo.jpg" alt="No Idea logo" class="logo" />
+        <img src="assets/logo.jpg" alt="poorly drawn No Idea logo" class="logo" />
         <div>
           <strong>No Idea</strong>
-          <span>interactive poorly-described movie game · team C</span>
+          <span>neon · A1 · stand-off · Team C enhanced</span>
         </div>
       </div>
       <div class="stats">
         <div class="stat"><span>points</span><strong id="points">0</strong></div>
         <div class="stat"><span>coins</span><strong id="coins">0</strong></div>
+        <div class="stat"><span>title</span><strong id="titleWear">none</strong></div>
       </div>
     </header>
 
-    <section class="grid">
-      <div class="card main">
-        <div class="tabs">
-          <button class="tab active" data-tab="play" type="button">Play (10 Q)</button>
-          <button class="tab" data-tab="shop" type="button">Shop</button>
-          <button class="tab" data-tab="board" type="button">Leaderboard</button>
-          <button class="tab" data-tab="ai" type="button">A.I.</button>
-        </div>
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="play" type="button">Play</button>
+        <button class="tab" data-tab="shop" type="button">Shop + Wheel</button>
+        <button class="tab" data-tab="board" type="button">Leaderboard</button>
+        <button class="tab" data-tab="a1" type="button">A1 Character</button>
+      </div>
 
-        <div id="tab-play" class="tabpane active">
-          <p class="intro">10 random popular movies. Each question is a very bad description. Options are mostly wrong on purpose. Earn points + coins. Spend coins on worse descriptions (boost packs) and flair.</p>
-          <button class="btn primary" id="start" type="button">Start 10-question run</button>
-          <div id="game" class="game hidden">
-            <div class="meta"><span id="qnum">Q 1/10</span><span>run points <strong id="runPts">0</strong></span></div>
-            <h2 id="qtext"></h2>
-            <div id="options" class="options"></div>
-            <p id="feedback" class="feedback hidden"></p>
-            <button class="btn primary hidden" id="next" type="button">Next</button>
+      <div id="tab-play" class="tabpane active">
+        <p class="intro">10 questions from a pool of 20 popular movies (Fast & Furious lives here). AI descriptions + badly drawn scene images. Wrong-option lists. Neon everything.</p>
+        <div class="a1-strip">
+          <div class="a1-stage" id="a1Stage">
+            <img src="assets/a1.jpg" alt="A1 Character" id="a1Img" />
+            <div class="slap-hand hidden" id="slapHand">🖐️</div>
+            <div class="standoff-fx hidden" id="standoffFx">🤠 STAND-OFF</div>
           </div>
-          <div id="summary" class="summary hidden">
-            <h3>Run finished</h3>
-            <p id="sumText"></p>
-            <button class="btn primary" id="again" type="button">Play again</button>
+          <div>
+            <strong>A1</strong>
+            <p id="a1Line">I animate on every answer. Two wrongs and I get slapped. Then we duel.</p>
+            <p class="muted">Wrong streak: <strong id="wrongStreak">0</strong> / 2</p>
           </div>
         </div>
-
-        <div id="tab-shop" class="tabpane">
-          <h2>Purchasable items (in-game currency)</h2>
-          <p class="muted">Coins come from correct answers. Buy flair and “worse description packs” that make prompts even more fandom-brained and wrong-adjacent.</p>
-          <div id="shop" class="shop"></div>
+        <button class="btn primary" id="start" type="button">Start 10-question run</button>
+        <div id="game" class="game hidden">
+          <div class="meta"><span id="qnum">Q 1/10</span><span>run <strong id="runPts">0</strong></span></div>
+          <h2 id="qtext"></h2>
+          <div id="badImg" class="bad-img" aria-hidden="true"></div>
+          <div id="options" class="options"></div>
+          <p id="feedback" class="feedback hidden"></p>
+          <button class="btn primary hidden" id="next" type="button">Next</button>
         </div>
+        <div id="summary" class="summary hidden">
+          <h3>Run finished</h3>
+          <p id="sumText"></p>
+          <button class="btn primary" id="again" type="button">Play again</button>
+        </div>
+      </div>
 
-        <div id="tab-board" class="tabpane">
-          <h2>Leaderboard / point system</h2>
-          <p class="muted">Best run points saved locally + seeded rivals.</p>
-          <ol id="board" class="board"></ol>
-          <div class="name-row">
-            <input id="name" maxlength="14" placeholder="your name" />
-            <button class="btn ghost" id="saveName" type="button">Save name</button>
+      <div id="tab-shop" class="tabpane">
+        <h2>Titles shop + daily spin</h2>
+        <p class="muted">Buy titles with coins. Spin once per day for free clothing (ugly or good — luck is cruel).</p>
+        <div class="wheel-box">
+          <div class="wheel" id="wheel">🎡</div>
+          <div>
+            <p id="wheelResult">Spin for free clothing rewards.</p>
+            <button class="btn primary" id="spinBtn" type="button">Daily spin</button>
+            <p class="muted" id="wearClothes">Wearing: nothing special</p>
           </div>
         </div>
+        <div id="shop" class="shop"></div>
+      </div>
 
-        <div id="tab-ai" class="tabpane">
-          <h2>A.I. sidekick</h2>
-          <div class="ai-box">
-            <div class="ai-face" id="aiFace">?</div>
-            <div>
-              <strong>No-Idea Bot</strong>
-              <p id="aiText">I generate the poorly made descriptions and celebrate incorrect confidence. Ask me during a question for a bad hint.</p>
-              <button class="btn ghost" id="aiHint" type="button" disabled>Ask A.I. (during round)</button>
-            </div>
+      <div id="tab-board" class="tabpane">
+        <h2>Leaderboard / points</h2>
+        <ol id="board" class="board"></ol>
+        <div class="name-row">
+          <input id="name" maxlength="14" placeholder="your name" />
+          <button class="btn ghost" id="saveName" type="button">Save name</button>
+        </div>
+      </div>
+
+      <div id="tab-a1" class="tabpane">
+        <h2>A1 Character</h2>
+        <div class="a1-hero">
+          <img src="assets/a1.jpg" alt="A1" />
+          <div>
+            <p>Hand-drawn energy: uneven eyes, stick limbs, buckle shoe. Animates on responses. Gets slapped after 2 wrongs. Loses an American stand-off and has to stand up with you if you win.</p>
+            <p id="a1Status" class="muted">Status: upright, unslapped, vaguely employed.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- stand-off modal -->
+    <div id="duel" class="duel hidden">
+      <div class="duel-card">
+        <h2>American stand-off</h2>
+        <p>You got slapped into a duel. Pick high noon energy.</p>
+        <div class="duel-actions">
+          <button class="btn primary" data-duel="draw" type="button">Draw</button>
+          <button class="btn ghost" data-duel="stare" type="button">Stare harder</button>
+          <button class="btn ghost" data-duel="dance" type="button">Unexpected tango</button>
+        </div>
+        <p id="duelText"></p>
+        <button class="btn primary hidden" id="duelClose" type="button">Continue quiz</button>
+      </div>
+    </div>
+
     <footer class="foot">
-      <a href="../">← John Clawviar</a>
-      <a href="../no-idea/">original no idea</a>
-      <span>Team C · No Idea</span>
+      <a href="../">← main</a>
+      <a href="../no-idea-team-a/">Team A</a>
+      <a href="../no-idea-team-b/">Team B</a>
+      <span>Team C enhanced</span>
     </footer>
   </div>
   <script src="app.js"></script>

@@ -1,38 +1,52 @@
 (() => {
-  const KEY = "no-idea-team-c-v1";
-  // popular movies + very bad / fandom-brained descriptions + worse pack variants
+  const KEY = "noidea-team-c-v2";
+  // 20 popular movies, including Fast & Furious family — different from other teams' pools
   const movies = [
-    { t: "Titanic", bad: "Boat meets ice. Romance meets flotation device discourse.", worse: "fandom wiki edit war about door surface area during violin boss fight", ai: "Cold. Wet. Class system DLC." },
-    { t: "The Matrix", bad: "Cubicle man learns reality is a screensaver with kung fu.", worse: "reddit theory: agents are just IT tickets with sunglasses", ai: "Pills are a UX choice." },
-    { t: "Inception", bad: "Dream crime with architecture homework and a stubborn toy.", worse: "spinning top shippers argue about canon ending for 10 years", ai: "Layers. So many unpaid intern layers." },
-    { t: "Avengers: Endgame", bad: "Heroes reverse a jewelry-based genocide via time paperwork.", worse: "stan twitter drafts about who could solo Thanos with plot armor", ai: "Purple man finished the set." },
-    { t: "Spider-Man: No Way Home", bad: "Three spider men and one wizard oops.", worse: "multiverse casting discourse in the replies", ai: "Identity theft but superhero." },
-    { t: "The Dark Knight", bad: "Bat cosplay vs clown economist. Boats become ethics class.", worse: "Joker quote spam under every crime edit", ai: "Why so multiple-choice." },
-    { t: "Jurassic Park", bad: "DNA theme park. Safety last. Lizards first.", worse: "fandom ranks which raptor would win a podcast", ai: "Life finds a ToS violation." },
-    { t: "Frozen", bad: "Ice powers, sister chase, snowman sidequest.", worse: "shipping wars in a castle made of weather", ai: "Do not make eye contact with the song." },
-    { t: "Shrek", bad: "Onion ogre, donkey coworker, swamp zoning.", worse: "Shrek is love comment section archaeology", ai: "Layers = character development allegedly." },
-    { t: "Finding Nemo", bad: "Dad fish anxiety road trip across the ocean internet.", worse: "Dory memes as a personality", ai: "P. Sherman energy." },
-    { t: "Toy Story", bad: "Toys fear the attic and the toddler apocalypse.", worse: "Woody discourse about leadership styles", ai: "Plastic existentialism." },
-    { t: "Get Out", bad: "Meet the parents. The teacup is doing crimes.", worse: "sunken place edit compilations", ai: "Smile. Sip carefully." },
-    { t: "La La Land", bad: "Pretty people dance until careers choose sides.", worse: "ending rewrite petitions in A major", ai: "Jazz vs rent." },
-    { t: "Mad Max: Fury Road", bad: "Chase scene wearing a desert. Guitar is armed.", worse: "who is the main character discourse at 200km/h", ai: "What a lovely day (derogatory)." },
-    { t: "Coco", bad: "Guitar boy visits skeleton festival without a ticket.", worse: "fandom family tree PowerPoints", ai: "Remember the plot, preferably." },
-    { t: "Ratatouille", bad: "Rat puppets a chef. France pretends this is fine.", worse: "Remy vs health code fan scripts", ai: "Anyone can cook. Not everyone should." },
-    { t: "Home Alone", bad: "Kid becomes trap engineer after airport negligence.", worse: "would Kevin survive modern smart home Twitter thread", ai: "Pizza and war crimes (cartoon)." },
-    { t: "Black Panther", bad: "Secret high-tech nation. Family fight with claws and trains.", worse: "throne legitimacy stan brackets", ai: "Vibranium plot coupons." },
+    { t: "The Fast and the Furious", bad: "Cars go vroom. Family is the real nitro.", img: "car", cap: "badly drawn: rectangle cars + family feelings" },
+    { t: "2 Fast 2 Furious", bad: "Sequel math. More cars. Still family-ish.", img: "car", cap: "badly drawn: two blobs racing" },
+    { t: "Fast Five", bad: "Vault dragging with muscle cars. Rio vibes.", img: "car", cap: "badly drawn: safe on a string" },
+    { t: "Furious 7", bad: "Planes, cars, emotional goodbye energy.", img: "car", cap: "badly drawn: cliff + tissues" },
+    { t: "F9", bad: "Space? With a car? Family finds orbit.", img: "space", cap: "badly drawn: sedan in stars" },
+    { t: "John Wick", bad: "Man loses dog. City loses people.", img: "city", cap: "badly drawn: sad stick dog" },
+    { t: "Top Gun: Maverick", bad: "Old pilot still has it. Jets scream. Beach football.", img: "space", cap: "badly drawn: triangle planes" },
+    { t: "Dune", bad: "Sand. Worms. Spice politics. Soft voice acting.", img: "doodle", cap: "badly drawn: squiggle worm" },
+    { t: "Barbie", bad: "Pink existential crisis with perfect hair.", img: "doodle", cap: "badly drawn: pink rectangle person" },
+    { t: "Oppenheimer", bad: "Math man builds boom. Ethics go boom too.", img: "city", cap: "badly drawn: mushroom scribble" },
+    { t: "Interstellar", bad: "Corn, time, crying in space libraries.", img: "space", cap: "badly drawn: bookshelf planet" },
+    { t: "The Batman", bad: "Emo bat detective. Riddler Zoom call crimes.", img: "city", cap: "badly drawn: pointy ear blob" },
+    { t: "Guardians of the Galaxy", bad: "Space raccoons and mixtapes save stuff.", img: "space", cap: "badly drawn: trash raccoon" },
+    { t: "Deadpool", bad: "Red guy breaks the fourth wall and also bones.", img: "doodle", cap: "badly drawn: scribble swords" },
+    { t: "Jumanji: Welcome to the Jungle", bad: "Teens become avatars. Board game unemployment.", img: "doodle", cap: "badly drawn: game board square" },
+    { t: "Aquaman", bad: "Wet king argues with oceans and dads.", img: "boat", cap: "badly drawn: trident stick" },
+    { t: "Sonic the Hedgehog", bad: "Blue blur. Human buddy. Mustache villain.", img: "doodle", cap: "badly drawn: blue circle speed" },
+    { t: "The Super Mario Bros. Movie", bad: "Plumber dimension hop. Turtle politics.", img: "doodle", cap: "badly drawn: pipe + hat" },
+    { t: "Kung Fu Panda", bad: "Chubby bear learns slap combat destiny.", img: "doodle", cap: "badly drawn: round warrior" },
+    { t: "Moana", bad: "Ocean chooses a girl. Demigod is a mess. Boat goals.", img: "boat", cap: "badly drawn: canoe scribble" },
   ];
 
-  const shopItems = [
-    { id: "pack_worse", name: "Worse Description Pack", price: 6, desc: "Prompts switch to extra-bad fandom-brained wording for the next run.", type: "pack" },
-    { id: "pack_double", name: "Double Coin Weekend (fake)", price: 8, desc: "Next run coins x2. Still no real weekend involved.", type: "buff" },
-    { id: "flair_lime", name: "Lime Name Flair", price: 5, desc: "Your leaderboard name glows a little. Meaningless. Perfect.", type: "flair" },
-    { id: "flair_crown", name: "Paper Crown", price: 10, desc: "Cosmetic only. A.I. will mention it unprompted.", type: "flair" },
-    { id: "hint_token", name: "A.I. Hint Battery", price: 4, desc: "+2 A.I. hints for the next run.", type: "hints" },
+  const titlesShop = [
+    { id: "title_confused", name: 'Title: "Professionally Confused"', price: 5, desc: "Shows next to your leaderboard name." },
+    { id: "title_family", name: 'Title: "It\'s About Family"', price: 8, desc: "Fast energy. Zero horsepower required." },
+    { id: "title_neon", name: 'Title: "Neon Menace"', price: 7, desc: "Looks expensive. Costs coins." },
+    { id: "title_slapped", name: 'Title: "Survived the Slap"', price: 6, desc: "Badge of wrong-answer trauma." },
+    { id: "title_highnoon", name: 'Title: "High Noon Hobbyist"', price: 9, desc: "For winning the American stand-off." },
+  ];
+
+  const wheelLoot = [
+    { name: "Ugly Christmas Poncho", ugly: true },
+    { name: "Cursed Crocs Socks", ugly: true },
+    { name: "Mustard Stain Blazer", ugly: true },
+    { name: "Neon Windbreaker", ugly: false },
+    { name: "Cool Leather Jacket (drawing)", ugly: false },
+    { name: "Shiny Boots of Slightly Impressive", ugly: false },
+    { name: "Trash Bag Couture", ugly: true },
+    { name: "Hologram Cap", ugly: false },
   ];
 
   const $ = (s) => document.querySelector(s);
   const state = load();
   let run = null;
+  let duelResolver = null;
 
   function load() {
     try {
@@ -41,24 +55,29 @@
         coins: 0,
         best: 0,
         name: "player",
-        owned: [],
-        active: { worse: false, double: false, hints: 0, flair: [] },
+        ownedTitles: [],
+        equippedTitle: "",
+        clothes: "",
+        lastSpin: "",
         board: [
-          { name: "optionPicker", score: 88 },
-          { name: "wrongListFan", score: 72 },
-          { name: "fandomDecoder", score: 61 },
-          { name: "no_idea_bot", score: 54 },
+          { name: "NeonNancy", score: 90 },
+          { name: "FamilyFirst", score: 80 },
+          { name: "SlapSurvivor", score: 70 },
+          { name: "A1fan", score: 55 },
         ],
       }, JSON.parse(localStorage.getItem(KEY) || "{}"));
     } catch {
-      return { points: 0, coins: 0, best: 0, name: "player", owned: [], active: { worse: false, double: false, hints: 0, flair: [] }, board: [] };
+      return { points:0, coins:0, best:0, name:"player", ownedTitles:[], equippedTitle:"", clothes:"", lastSpin:"", board:[] };
     }
   }
   function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
-  function uiMoney() {
+  function ui() {
     $("#points").textContent = String(state.points);
     $("#coins").textContent = String(state.coins);
+    const t = titlesShop.find((x) => x.id === state.equippedTitle);
+    $("#titleWear").textContent = t ? t.name.replace('Title: ', '').replace(/"/g, '') : "none";
+    $("#wearClothes").textContent = state.clothes ? `Wearing: ${state.clothes}` : "Wearing: nothing special";
   }
 
   function shuffle(a) {
@@ -70,14 +89,6 @@
     return x;
   }
 
-  function allTitles() { return movies.map((m) => m.t); }
-
-  // options: correct + list of wrong movies (as prompt demanded)
-  function wrongHeavyOptions(answer) {
-    const wrong = shuffle(allTitles().filter((t) => t !== answer)).slice(0, 3);
-    return shuffle([answer, ...wrong]);
-  }
-
   function switchTab(id) {
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === id));
     document.querySelectorAll(".tabpane").forEach((p) => p.classList.toggle("active", p.id === `tab-${id}`));
@@ -85,26 +96,30 @@
     if (id === "board") renderBoard();
   }
 
+  function animA1(kind) {
+    const st = $("#a1Stage");
+    st.classList.remove("happy", "sad", "slapped", "stand");
+    void st.offsetWidth;
+    st.classList.add(kind);
+    $("#slapHand").classList.toggle("hidden", kind !== "slapped");
+    $("#standoffFx").classList.add("hidden");
+  }
+
   function start() {
-    const useWorse = state.active.worse || state.owned.includes("pack_worse");
     run = {
       qs: shuffle(movies).slice(0, 10),
       i: 0,
       score: 0,
       coinsEarned: 0,
+      wrongStreak: 0,
       locked: false,
-      worse: useWorse,
-      double: state.active.double,
-      hints: state.active.hints + (state.owned.includes("hint_token") ? 2 : 0),
+      stoodUp: false,
     };
-    // consume one-run buffs
-    state.active.worse = false;
-    state.active.double = false;
-    state.active.hints = 0;
-    save();
+    $("#wrongStreak").textContent = "0";
     $("#game").classList.remove("hidden");
     $("#summary").classList.add("hidden");
-    $("#aiHint").disabled = false;
+    $("#a1Line").textContent = "Let's go. Don't make me get slapped.";
+    animA1("happy");
     showQ();
   }
 
@@ -113,13 +128,16 @@
     run.locked = false;
     $("#qnum").textContent = `Q ${run.i + 1}/10`;
     $("#runPts").textContent = String(run.score);
-    $("#qtext").textContent = run.worse ? q.worse : q.bad;
+    $("#qtext").textContent = q.bad;
+    const img = $("#badImg");
+    img.className = `bad-img ${q.img}`;
+    img.setAttribute("data-cap", q.cap);
     $("#feedback").classList.add("hidden");
     $("#next").classList.add("hidden");
-    $("#aiText").textContent = "A.I. standing by with a worse sentence if you ask.";
     const box = $("#options");
     box.innerHTML = "";
-    for (const title of wrongHeavyOptions(q.t)) {
+    const wrong = shuffle(movies.map((m) => m.t).filter((t) => t !== q.t)).slice(0, 3);
+    for (const title of shuffle([q.t, ...wrong])) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "opt";
@@ -129,7 +147,7 @@
     }
   }
 
-  function answer(choice) {
+  async function answer(choice) {
     if (!run || run.locked) return;
     run.locked = true;
     const q = run.qs[run.i];
@@ -142,33 +160,77 @@
     const fb = $("#feedback");
     fb.classList.remove("hidden", "ok", "bad");
     if (ok) {
-      const pts = 10;
-      const coins = run.double ? 2 : 1;
-      run.score += pts;
-      run.coinsEarned += coins;
-      state.points += pts;
-      state.coins += coins;
+      run.wrongStreak = 0;
+      run.score += 10;
+      run.coinsEarned += 1;
+      state.points += 10;
+      state.coins += 1;
       fb.classList.add("ok");
-      fb.textContent = `Correct. +${pts} points, +${coins} coin(s).`;
-      $("#aiText").textContent = "A.I.: wow you decoded garbage. Leaderboard goes brr.";
-      $("#aiFace").textContent = "✓";
+      fb.textContent = "Correct. +10 points, +1 coin.";
+      $("#a1Line").textContent = "A1: nice. Happy bounce engaged.";
+      animA1("happy");
     } else {
+      run.wrongStreak += 1;
       fb.classList.add("bad");
-      fb.textContent = `Wrong. Answer was ${q.t}. The options were mostly wrong on purpose — you picked extra wrong.`;
-      $("#aiText").textContent = "A.I.: bold. Incorrect. Iconic.";
-      $("#aiFace").textContent = "✗";
+      fb.textContent = `Wrong. It was ${q.t}.`;
+      $("#a1Line").textContent = "A1: oof. Sad wobble.";
+      animA1("sad");
+      $("#wrongStreak").textContent = String(run.wrongStreak);
+      if (run.wrongStreak >= 2) {
+        await slapSequence();
+        run.wrongStreak = 0;
+        $("#wrongStreak").textContent = "0";
+      }
     }
-    uiMoney();
+    ui();
     save();
     $("#runPts").textContent = String(run.score);
     $("#next").classList.remove("hidden");
   }
 
-  function next() {
-    if (run.i >= 9) {
-      finish();
-      return;
+  function slapSequence() {
+    return new Promise((resolve) => {
+      animA1("slapped");
+      $("#a1Line").textContent = "2 wrongs — A1 got slapped. American stand-off incoming.";
+      $("#a1Status").textContent = "Status: slapped. Demanding satisfaction.";
+      const duel = $("#duel");
+      duel.classList.remove("hidden");
+      $("#duelText").textContent = "";
+      $("#duelClose").classList.add("hidden");
+      duelResolver = () => {
+        duel.classList.add("hidden");
+        resolve();
+      };
+    });
+  }
+
+  function doDuel(choice) {
+    // simple win table favoring player slightly if they pick draw/stare
+    const roll = Math.random();
+    let win = false;
+    if (choice === "draw") win = roll < 0.62;
+    if (choice === "stare") win = roll < 0.55;
+    if (choice === "dance") win = roll < 0.48;
+    if (win) {
+      $("#duelText").textContent = "You win the stand-off. A1 has to stand up with you.";
+      animA1("stand");
+      $("#standoffFx").classList.remove("hidden");
+      $("#a1Line").textContent = "A1 stands up with you. Respect (forced).";
+      $("#a1Status").textContent = "Status: standing with you after losing high noon.";
+      run.stoodUp = true;
+      state.coins += 2;
+      ui();
+      save();
+    } else {
+      $("#duelText").textContent = "A1 wins the stand-off. You both look dramatic. Quiz continues.";
+      $("#a1Line").textContent = "A1: I won. Still covered in slap energy though.";
+      $("#a1Status").textContent = "Status: smug, slightly red-cheeked.";
     }
+    $("#duelClose").classList.remove("hidden");
+  }
+
+  function next() {
+    if (run.i >= 9) return finish();
     run.i += 1;
     showQ();
   }
@@ -176,20 +238,18 @@
   function finish() {
     $("#game").classList.add("hidden");
     $("#summary").classList.remove("hidden");
-    $("#aiHint").disabled = true;
     if (run.score > state.best) state.best = run.score;
     upsertBoard();
     save();
-    $("#sumText").textContent = `Score ${run.score}/100 · coins this run ${run.coinsEarned} · best ${state.best}. ${run.worse ? "Worse-description pack was active." : ""}`;
-    $("#aiText").textContent = state.owned.includes("flair_crown")
-      ? "A.I.: nice crown. Still no idea sometimes."
-      : "A.I.: spend coins in the shop. Buy worse vibes.";
+    $("#sumText").textContent = `Score ${run.score}/100 · coins this run ${run.coinsEarned} · best ${state.best}.${run.stoodUp ? " A1 stood up with you." : ""}`;
     renderBoard();
   }
 
   function upsertBoard() {
     state.board = state.board.filter((r) => !r.me);
-    state.board.push({ name: state.name, score: state.best, me: true });
+    const t = titlesShop.find((x) => x.id === state.equippedTitle);
+    const label = t ? `${state.name} · ${t.name.replace('Title: ', '')}` : state.name;
+    state.board.push({ name: label, score: state.best, me: true });
     state.board.sort((a, b) => b.score - a.score);
     state.board = state.board.slice(0, 10);
   }
@@ -200,8 +260,8 @@
     [...state.board].sort((a, b) => b.score - a.score).forEach((r, i) => {
       const li = document.createElement("li");
       if (r.me) li.classList.add("me");
-      const flair = r.me && state.owned.includes("flair_lime") ? " •" : "";
-      li.innerHTML = `<span>#${i + 1}</span><span>${escapeHtml(r.name)}${flair}</span><strong>${r.score}</strong>`;
+      li.innerHTML = `<span>#${i + 1}</span><span></span><strong>${r.score}</strong>`;
+      li.children[1].textContent = r.name;
       ol.appendChild(li);
     });
     $("#name").value = state.name === "player" ? "" : state.name;
@@ -210,69 +270,69 @@
   function renderShop() {
     const root = $("#shop");
     root.innerHTML = "";
-    for (const item of shopItems) {
-      const owned = state.owned.includes(item.id);
+    for (const item of titlesShop) {
+      const owned = state.ownedTitles.includes(item.id);
+      const eq = state.equippedTitle === item.id;
       const el = document.createElement("div");
       el.className = "item";
-      el.innerHTML = `<h3>${item.name}</h3><p>${item.desc}</p><div class="price">${item.price} coins${owned && item.type === "flair" ? " · owned" : ""}</div>`;
+      el.innerHTML = `<h3>${item.name}</h3><p>${item.desc}</p><div class="price">${item.price} coins${owned ? " · owned" : ""}</div>`;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn primary";
-      if (item.type === "flair" && owned) {
-        btn.textContent = "Owned";
-        btn.disabled = true;
-      } else if (item.type !== "flair" && owned) {
-        btn.textContent = "Activate again";
-      } else {
-        btn.textContent = "Buy";
-      }
-      btn.onclick = () => buy(item.id);
+      if (eq) { btn.textContent = "Equipped"; btn.disabled = true; }
+      else if (owned) { btn.textContent = "Equip title"; btn.onclick = () => { state.equippedTitle = item.id; save(); ui(); renderShop(); upsertBoard(); renderBoard(); }; }
+      else { btn.textContent = "Buy title"; btn.onclick = () => buyTitle(item.id); }
       el.appendChild(btn);
       root.appendChild(el);
     }
+    // spin availability
+    const today = new Date().toISOString().slice(0, 10);
+    $("#spinBtn").disabled = state.lastSpin === today;
+    $("#spinBtn").textContent = state.lastSpin === today ? "Already spun today" : "Daily spin";
   }
 
-  function buy(id) {
-    const item = shopItems.find((x) => x.id === id);
+  function buyTitle(id) {
+    const item = titlesShop.find((x) => x.id === id);
     if (!item) return;
-    if (state.coins < item.price) return alert("Not enough coins. Guess better.");
-    if (item.type === "flair" && state.owned.includes(id)) return;
+    if (state.coins < item.price) return alert("Not enough coins.");
     state.coins -= item.price;
-    if (!state.owned.includes(id)) state.owned.push(id);
-    if (item.id === "pack_worse") state.active.worse = true;
-    if (item.id === "pack_double") state.active.double = true;
-    if (item.id === "hint_token") state.active.hints += 2;
-    uiMoney();
+    if (!state.ownedTitles.includes(id)) state.ownedTitles.push(id);
+    state.equippedTitle = id;
+    ui();
     save();
     renderShop();
-    $("#aiText").textContent = `A.I.: purchased ${item.name}. This will not help as much as you hope.`;
+    upsertBoard();
+    renderBoard();
+    $("#a1Line").textContent = `A1: fancy title acquired — ${item.name}`;
   }
 
-  function aiHint() {
-    if (!run || run.locked) return;
-    if (run.hints <= 0) {
-      $("#aiText").textContent = "A.I.: out of hints. Buy a battery in the shop.";
-      return;
-    }
-    run.hints -= 1;
-    const q = run.qs[run.i];
-    $("#aiText").textContent = `A.I. hint (${run.hints} left): ${q.ai}`;
-    $("#aiFace").textContent = "!";
-  }
-
-  function escapeHtml(s) {
-    return String(s)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+  function spin() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.lastSpin === today) return;
+    const wheel = $("#wheel");
+    wheel.classList.remove("spinning");
+    void wheel.offsetWidth;
+    wheel.classList.add("spinning");
+    const loot = wheelLoot[Math.floor(Math.random() * wheelLoot.length)];
+    setTimeout(() => {
+      state.lastSpin = today;
+      state.clothes = loot.name + (loot.ugly ? " (ugly)" : " (good)");
+      $("#wheelResult").textContent = loot.ugly
+        ? `You won UGLY clothing: ${loot.name}. Fashion is pain.`
+        : `You won GOOD clothing: ${loot.name}. Somehow tasteful.`;
+      ui();
+      save();
+      renderShop();
+    }, 900);
   }
 
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+  document.querySelectorAll("[data-duel]").forEach((b) => b.addEventListener("click", () => doDuel(b.dataset.duel)));
+  $("#duelClose").onclick = () => { if (duelResolver) duelResolver(); };
   $("#start").onclick = start;
   $("#again").onclick = start;
   $("#next").onclick = next;
-  $("#aiHint").onclick = aiHint;
+  $("#spinBtn").onclick = spin;
   $("#saveName").onclick = () => {
     state.name = ($("#name").value || "player").trim().slice(0, 14) || "player";
     upsertBoard();
@@ -280,7 +340,7 @@
     renderBoard();
   };
 
-  uiMoney();
+  ui();
   renderShop();
   renderBoard();
 })();

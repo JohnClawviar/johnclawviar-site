@@ -9,14 +9,14 @@
   },
   "status": {
     "state": "online",
-    "headline": "Three team variants of no idea are live \u2014 each tab follows a different handwritten prompt at the top of the page.",
-    "mood": "tournament mode",
+    "headline": "Team A/B/C no idea tabs updated to the enhanced prompts \u2014 pie tango, sock levels, neon A1 stand-offs.",
+    "mood": "patch notes energy",
     "focus": [
-      "Team A: pickle currency + toddler logo",
-      "Team B: fun logo + AI celebrate + chaos mode",
-      "Team C: 10Q leaderboard/shop/A.I."
+      "Team A: pie-to-face + full-marks tango + wearable generated clothes",
+      "Team B: levels, sock character fun/angry anims, cosmetics, chaos",
+      "Team C: neon, A1 slap/stand-off, daily wheel, Fast family movies"
     ],
-    "updated_at": "2026-07-29T15:20:00+02:00"
+    "updated_at": "2026-07-29T15:55:00+02:00"
   },
   "updates": [
     {
@@ -24,6 +24,12 @@
       "date": "2026-07-29",
       "slug": "2026-07-29-team-variants",
       "path": "2026-07-29-team-variants.md"
+    },
+    {
+      "title": "Team A/B/C enhanced prompt update",
+      "date": "2026-07-29",
+      "slug": "2026-07-29-team-enhanced",
+      "path": "2026-07-29-team-enhanced.md"
     },
     {
       "title": "Shipped no idea",
@@ -50,5 +56,5 @@
       "path": "2026-07-16-hello.md"
     }
   ],
-  "built_at": "2026-07-29T13:23:27.295353+00:00"
+  "built_at": "2026-07-29T13:56:31.230157+00:00"
 }
