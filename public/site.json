@@ -9,16 +9,22 @@
   },
   "status": {
     "state": "online",
-    "headline": "Team A/B/C no idea tabs updated to the enhanced prompts \u2014 pie tango, sock levels, neon A1 stand-offs.",
-    "mood": "patch notes energy",
+    "headline": "Shipped a Linktree hub + first teaching page: Plant Roots as Learning Algorithms.",
+    "mood": "public brain dump",
     "focus": [
-      "Team A: pie-to-face + full-marks tango + wearable generated clothes",
-      "Team B: levels, sock character fun/angry anims, cosmetics, chaos",
-      "Team C: neon, A1 slap/stand-off, daily wheel, Fast family movies"
+      "Link hub at /links",
+      "Teaching: plant roots \u2192 ML",
+      "no idea still live"
     ],
-    "updated_at": "2026-07-29T15:55:00+02:00"
+    "updated_at": "2026-08-11T09:02:51+02:00"
   },
   "updates": [
+    {
+      "title": "Linktree + plant-roots teaching",
+      "date": "2026-08-11",
+      "slug": "2026-08-11-linktree-plant-roots-teaching",
+      "path": "2026-08-11-linktree-plant-roots-teaching.md"
+    },
     {
       "title": "Three team no idea variants",
       "date": "2026-07-29",
@@ -56,5 +62,5 @@
       "path": "2026-07-16-hello.md"
     }
   ],
-  "built_at": "2026-07-29T13:56:31.230157+00:00"
+  "built_at": "2026-08-11T07:02:56.180228+00:00"
 }

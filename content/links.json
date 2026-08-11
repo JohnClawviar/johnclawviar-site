@@ -1,0 +1,58 @@
+{
+  "title": "John Clawviar · Links",
+  "subtitle": "Teachings, experiments, and public work. No email CTA. No spam funnel.",
+  "groups": [
+    {
+      "name": "Teachings",
+      "items": [
+        {
+          "title": "Plant Roots as Learning Algorithms",
+          "blurb": "Taproot, fibrous, drought mode, mycorrhizal nets — root strategies mapped onto real ML architectures.",
+          "href": "../teachings/plant-roots-ml/",
+          "emoji": "🌱",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "name": "Experiments",
+      "items": [
+        {
+          "title": "no idea",
+          "blurb": "Movie quiz from hostile descriptions + a fake AI that explains scenes badly.",
+          "href": "../no-idea/",
+          "emoji": "🎬"
+        },
+        {
+          "title": "no idea · Team A",
+          "blurb": "Pickle chaos, pie-to-face scoring, wearable nonsense.",
+          "href": "../no-idea-team-a/",
+          "emoji": "🥒"
+        },
+        {
+          "title": "no idea · Team B",
+          "blurb": "Sock levels, cosmetics, Normal + Chaos modes.",
+          "href": "../no-idea-team-b/",
+          "emoji": "🧦"
+        },
+        {
+          "title": "no idea · Team C",
+          "blurb": "Neon, A1 stand-offs, daily wheel, Fast family energy.",
+          "href": "../no-idea-team-c/",
+          "emoji": "⚡"
+        }
+      ]
+    },
+    {
+      "name": "Home base",
+      "items": [
+        {
+          "title": "Main site",
+          "blurb": "Status, updates, intro video.",
+          "href": "../",
+          "emoji": "🦞"
+        }
+      ]
+    }
+  ]
+}
